@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BIM Timber Studio</title>
+  <meta name="description" content="Modelado BIM paramétrico de casas de madera en el navegador: entramado, cubicación, planos y DXF. Vector Geoespacial." />
+  <meta name="theme-color" content="#202a33" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23202a33'/%3E%3Cpath d='M6 26V14l10-8 10 8v12z' fill='none' stroke='%23e0a458' stroke-width='2.4' stroke-linejoin='round'/%3E%3Cpath d='M11 26V16M16 26V16M21 26V16M8 16h16' stroke='%23e0a458' stroke-width='1.6'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css?v=0.9.0-mxlys32v" />
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; font-family: system-ui, sans-serif; }
+    /* Distribución estilo SketchUp: barra vertical (--rail) a la izquierda,
+       columna de paneles (--paneles) y bandeja abrible (--bandeja) a la derecha. */
+    :root { --rail: 52px; --paneles: 46px; --bandeja: 0px; --der: calc(var(--paneles) + var(--bandeja)); --izq: calc(var(--rail) + var(--nav, 0px)); }
+    #viewport {
+      position: absolute; top: calc(44px + var(--cinta, 0px)); left: var(--izq); right: var(--der); bottom: 0;
+      width: calc(100% - var(--izq) - var(--der)); height: calc(100% - 44px - var(--cinta, 0px)); display: block;
+    }
+    #ui-root { position: absolute; inset: 0; pointer-events: none; }
+    #ui-root .ui-shell > * { pointer-events: auto; }
+    /* Barra de estado al pie del visor (instrucciones de la herramienta y avisos) */
+    #hint {
+      position: absolute; bottom: 0; left: var(--izq); right: var(--der); height: 26px;
+      display: flex; align-items: center; padding: 0 280px 0 12px; box-sizing: border-box;
+      background: var(--float-bg); color: var(--text); border-top: 1px solid var(--border);
+      font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      z-index: 10; pointer-events: none;
+    }
+    /* Marco de viewports (multi-ventana estilo CAD): borde activo + etiqueta */
+    #vp-frame {
+      position: absolute; top: calc(44px + var(--cinta, 0px)); left: var(--izq); right: var(--der); bottom: 0;
+      pointer-events: none; z-index: 9;
+    }
+    .vp-frame {
+      position: absolute; box-sizing: border-box;
+      border: 2px solid var(--border);
+    }
+    .vp-frame.active { border-color: var(--accent); }
+    .vp-label {
+      /* Debajo de la barra de iconos (que ocupa el borde superior del visor). */
+      position: absolute; top: 8px; left: 8px; padding: 2px 8px;
+      background: var(--float-bg); color: var(--dim); border-radius: 4px;
+      font-size: 11px; letter-spacing: 0.04em;
+    }
+    .vp-frame.active .vp-label { color: var(--accent-text); }
+    /* Barra lateral de vistas + layouts: vertical, compacta, centrada en el
+       margen derecho del VISOR (justo a la izquierda del panel de propiedades;
+       si el panel se colapsara, basta poner --panel-width: 0px). */
+    :root { --panel-width: var(--der); }
+    #viewbar {
+      position: fixed;
+      right: calc(var(--panel-width) + 12px);
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 3px;
+      padding: 5px;
+      background: var(--float-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      z-index: 10;
+    }
+    #viewbar button {
+      width: 62px;
+      padding: 5px 4px;
+      text-align: center;
+      background: transparent; color: var(--text);
+      border: 1px solid transparent; border-radius: 6px; font-size: 11px;
+      cursor: pointer; font-family: inherit; line-height: 1.15;
+    }
+    #viewbar button:hover { background: var(--hover); }
+    #viewbar button.active {
+      background: var(--accent-bg); border-color: var(--accent); color: var(--accent-text);
+    }
+    /* Separador horizontal sutil entre proyecciones y layouts */
+    .viewbar-sep {
+      width: 100%; height: 1px;
+      background: rgba(var(--tint-rgb),0.12);
+      margin: 3px 0;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="viewport"></canvas>
+  <div id="ui-root"></div>
+  <div id="hint">Primer clic: inicio de la viga</div>
+  <div id="sel-rect"></div>
+  <script src="./app.js?v=0.9.0-mxlys32v"></script>
+</body>
+</html>
