@@ -7,29 +7,34 @@
   <meta name="description" content="Modelado BIM paramétrico de casas de madera en el navegador: entramado, cubicación, planos y DXF. Vector Geoespacial." />
   <meta name="theme-color" content="#202a33" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23202a33'/%3E%3Cpath d='M6 26V14l10-8 10 8v12z' fill='none' stroke='%23e0a458' stroke-width='2.4' stroke-linejoin='round'/%3E%3Cpath d='M11 26V16M16 26V16M21 26V16M8 16h16' stroke='%23e0a458' stroke-width='1.6'/%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="./styles.css?v=0.9.0-mxlys32v" />
+  <link rel="stylesheet" href="./styles.css?v=0.9.0-mxnsn2y3" />
   <style>
     html, body { margin: 0; height: 100%; overflow: hidden; font-family: system-ui, sans-serif; }
     /* Distribución estilo SketchUp: barra vertical (--rail) a la izquierda,
        columna de paneles (--paneles) y bandeja abrible (--bandeja) a la derecha. */
-    :root { --rail: 52px; --paneles: 46px; --bandeja: 0px; --der: calc(var(--paneles) + var(--bandeja)); --izq: calc(var(--rail) + var(--nav, 0px)); }
+    :root { --rail: 52px; --paneles: 46px; --bandeja: 0px; --der: calc(var(--paneles) + var(--bandeja)); --izq: calc(var(--rail) + var(--nav, 0px)); --franja: 32px; --sup: calc(44px + var(--cinta, 0px) + var(--franja)); }
+    /* Franja superior del espacio de trabajo: pestañas Modelo / hojas a la izquierda, «Ver» a la derecha. */
+    #franja-trabajo {
+      position: absolute; top: calc(44px + var(--cinta, 0px)); left: var(--izq); right: var(--der); height: var(--franja);
+      background: var(--panel); border-bottom: 1px solid var(--border); box-sizing: border-box; z-index: 9;
+    }
     #viewport {
-      position: absolute; top: calc(44px + var(--cinta, 0px)); left: var(--izq); right: var(--der); bottom: 0;
-      width: calc(100% - var(--izq) - var(--der)); height: calc(100% - 44px - var(--cinta, 0px)); display: block;
+      position: absolute; top: var(--sup); left: var(--izq); right: var(--der); bottom: 0;
+      width: calc(100% - var(--izq) - var(--der)); height: calc(100% - var(--sup)); display: block;
     }
     #ui-root { position: absolute; inset: 0; pointer-events: none; }
     #ui-root .ui-shell > * { pointer-events: auto; }
     /* Barra de estado al pie del visor (instrucciones de la herramienta y avisos) */
     #hint {
       position: absolute; bottom: 0; left: var(--izq); right: var(--der); height: 26px;
-      display: flex; align-items: center; padding: 0 280px 0 12px; box-sizing: border-box;
+      display: flex; align-items: center; padding: 0 470px 0 12px; box-sizing: border-box;
       background: var(--float-bg); color: var(--text); border-top: 1px solid var(--border);
       font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
       z-index: 10; pointer-events: none;
     }
     /* Marco de viewports (multi-ventana estilo CAD): borde activo + etiqueta */
     #vp-frame {
-      position: absolute; top: calc(44px + var(--cinta, 0px)); left: var(--izq); right: var(--der); bottom: 0;
+      position: absolute; top: var(--sup); left: var(--izq); right: var(--der); bottom: 0;
       pointer-events: none; z-index: 9;
     }
     .vp-frame {
@@ -85,9 +90,10 @@
 </head>
 <body>
   <canvas id="viewport"></canvas>
+  <div id="franja-trabajo" aria-hidden="true"></div>
   <div id="ui-root"></div>
   <div id="hint">Primer clic: inicio de la viga</div>
   <div id="sel-rect"></div>
-  <script src="./app.js?v=0.9.0-mxlys32v"></script>
+  <script src="./app.js?v=0.9.0-mxnsn2y3"></script>
 </body>
 </html>
