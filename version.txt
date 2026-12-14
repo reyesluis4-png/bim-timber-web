@@ -1,1 +1,1 @@
-bim-timber-studio 0.9.0-mxnsn2y3
+bim-timber-studio 0.9.0-mxnvckis
