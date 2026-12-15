@@ -1,3 +1,5 @@
+/*! fflate (ZIP/DEFLATE) · @license MIT · Copyright (c) 2026 Arjun Barrett · https://github.com/101arrowz/fflate */
+
 Bundled license information:
 
 three/build/three.core.js:
