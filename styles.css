@@ -26,6 +26,14 @@
   --float-bg: rgba(20, 21, 25, 0.9);
   --tint-rgb: 255, 255, 255;
   --mono: 'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
+  /* Alias usados por ventanas y paneles más nuevos: siguen al tema elegido
+     (antes no existían y caían en un gris oscuro fijo, ilegible en tema claro). */
+  --panel-bg: var(--panel);
+  --fg: var(--text);
+  --borde: var(--border);
+  --acento: var(--accent);
+  --muted: var(--dim);
+  --danger: var(--error);
 }
 
 /* ---------- Temas (selector en la barra superior; src/ui/tema.ts) ---------- */
@@ -1316,3 +1324,36 @@ body.modo-piloto .herr-acopladas section:not(:has(.herr-btn:not([data-beta]))) {
   #ayudas-dibujo button { padding: 1px 3px; font-size: 9px; letter-spacing: 0; }
   #hint { padding-right: 290px !important; font-size: 11px; }
 }
+
+
+/* ---------- Botón de cerrar de las ventanas: siempre visible ----------------
+   Recuadro con borde y × gruesa; al pasar el cursor, rojo. */
+.cdi-x, .le-x, .ev-x, .rp-x, .su-x, .nav-x, .vm-cerrar {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  width: 26px; height: 26px; padding: 0; margin-left: auto;
+  border: 1px solid var(--border-2); border-radius: 6px;
+  background: var(--panel-2); color: var(--text-strong);
+  font-size: 18px; font-weight: 700; line-height: 1; cursor: pointer; opacity: 1;
+}
+.cdi-x:hover, .le-x:hover, .ev-x:hover, .rp-x:hover, .su-x:hover, .nav-x:hover, .vm-cerrar:hover,
+.cdi-x:focus-visible, .le-x:focus-visible, .ev-x:focus-visible, .rp-x:focus-visible, .su-x:focus-visible, .nav-x:focus-visible, .vm-cerrar:focus-visible {
+  background: var(--error); border-color: var(--error); color: #fff; outline: none;
+}
+.su-x { width: 22px; height: 22px; font-size: 14px; }
+/* Títulos de ventana con el texto fuerte del tema. */
+.cdi-titulo, .le-cab b, .ent-cab b, .ev-dialogo header b { color: var(--text-strong); }
+
+/* ---------- Lista «varios objetos bajo el cursor»: clara en todo tema ------- */
+.lista-bajo {
+  background: #ffffff; color: #1f2937; border: 1px solid #c2c7cf;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .35); font-size: 12.5px;
+}
+.lista-bajo .lb-titulo { color: #4b5563; font-weight: 600; padding: 4px 8px 6px; border-bottom: 1px solid #e5e7eb; margin-bottom: 2px; }
+.lista-bajo button { color: #111827; padding: 6px 8px; }
+.lista-bajo button span { font-weight: 500; }
+.lista-bajo button small { color: #6b7280; }
+.lista-bajo button i { width: 10px; height: 10px; box-shadow: 0 0 0 1px rgba(0, 0, 0, .25); }
+.lista-bajo button:hover, .lista-bajo button.activo { background: #dbf1f7; }
+.lista-bajo.lb-borrar .lb-titulo { color: #b42318; }
+.lista-bajo.lb-borrar button:hover { background: #fdecec; }
+.vm-barra { background: var(--panel); }
