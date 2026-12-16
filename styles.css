@@ -1292,6 +1292,14 @@ body:not(.modo-piloto) .np-tarjeta[data-beta] > b::after {
 .nav-pestana:hover { color: var(--text); }
 .nav-pestana.on { color: var(--text-strong, var(--text)); border-bottom-color: var(--accent, #2ea8ff); }
 .nav-pestanas .nav-x { margin-left: auto; }
+.nav-pestanas .nav-plegar + .nav-x { margin-left: 0; }
+.nav-proyecto.nav-plegado { overflow: hidden; }
+.nav-franja { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 6px 0; }
+.nav-desplegar { border: 1px solid var(--border); background: transparent; color: var(--text); width: 22px; height: 22px; border-radius: 4px; cursor: pointer; font-size: 14px; line-height: 1; }
+.nav-desplegar:hover { background: var(--hover, rgba(127,127,127,.15)); }
+.nav-vtab { writing-mode: vertical-rl; transform: rotate(180deg); border: 0; border-left: 2px solid transparent; background: transparent; color: var(--dim); font: 600 10.5px system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; padding: 10px 4px; cursor: pointer; }
+.nav-vtab:hover { color: var(--text); }
+.nav-vtab.on { color: var(--text-strong, var(--text)); border-left-color: var(--accent, #2ea8ff); }
 .herr-acopladas { padding: 4px 8px 12px; }
 .herr-acopladas .herr-buscar { background: var(--input-bg, #fff); color: var(--text); border-color: var(--border); margin: 6px 0 4px; }
 .herr-acopladas section { border-top: 1px solid var(--border); padding-bottom: 4px; }
@@ -1357,3 +1365,14 @@ body.modo-piloto .herr-acopladas section:not(:has(.herr-btn:not([data-beta]))) {
 .lista-bajo.lb-borrar .lb-titulo { color: #b42318; }
 .lista-bajo.lb-borrar button:hover { background: #fdecec; }
 .vm-barra { background: var(--panel); }
+
+/* ---------- Abrir reciente ---------- */
+.rec-lista { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 4px; max-height: 60vh; overflow-y: auto; }
+.rec-lista li { display: flex; align-items: stretch; gap: 4px; }
+.rec-abrir { flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; padding: 7px 10px; border: 1px solid var(--border); border-radius: 6px; background: var(--panel-2); color: var(--text); cursor: pointer; font: 12px system-ui, sans-serif; }
+.rec-abrir:hover { border-color: var(--accent, #2ea8ff); }
+.rec-abrir b { font-size: 13px; color: var(--text-strong, var(--text)); }
+.rec-abrir span { color: var(--dim); font-size: 11px; }
+.rec-quitar { width: 28px; border: 1px solid var(--border); border-radius: 6px; background: transparent; color: var(--dim); cursor: pointer; font-size: 16px; }
+.rec-quitar:hover { color: var(--danger, #e5484d); border-color: var(--danger, #e5484d); }
+.rec-vacio { color: var(--dim); padding: 10px 2px; }
