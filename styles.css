@@ -928,6 +928,8 @@ body.en-hoja #viewbar { display: none !important; }
 /* Red eléctrica (panel y punto) */
 .el-panel .el-colocar .su-btn { padding: 3px 7px; }
 .el-panel .el-nota { margin: 0; font-size: 11.5px; }
+.el-panel .el-beta { margin: 0 0 6px; padding: 5px 8px; border-radius: 6px; border: 1px solid #f59e0b; background: rgba(245, 158, 11, 0.12); color: var(--text); font-size: 11.5px; line-height: 1.35; }
+.el-panel .el-beta b { color: #b45309; text-transform: uppercase; letter-spacing: 0.04em; }
 .el-circuito { flex-direction: column; align-items: stretch !important; gap: 4px; padding: 6px 0; border-bottom: 1px solid var(--border, #e5e7eb); }
 .el-circuito .el-color { width: 26px; height: 22px; padding: 0; border: none; background: none; }
 .el-circuito .el-num { width: 52px; }
@@ -1115,7 +1117,8 @@ body:not(.modo-piloto) .tr-btn[data-beta]::after,
 body:not(.modo-piloto) .tb-btn[data-beta]::after,
 body:not(.modo-piloto) .su-panel-btn[data-beta]::after,
 body:not(.modo-piloto) .ts-btn[data-beta]::after,
-body:not(.modo-piloto) .herr-btn[data-beta]::after {
+body:not(.modo-piloto) .herr-btn[data-beta]::after,
+body:not(.modo-piloto) .cinta-btn[data-beta]:not(:has(kbd))::after {
   content: 'β'; position: absolute; top: 1px; right: 2px; font: 700 9px/1 system-ui, sans-serif; color: #b45309;
 }
 body:not(.modo-piloto) .tb-menu-item[data-beta] .tb-menu-label::after,
