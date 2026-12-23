@@ -1384,3 +1384,127 @@ body.modo-piloto .herr-acopladas section:not(:has(.herr-btn:not([data-beta]))) {
 .el-panel .el-topologia-nota { margin-top: -2px; }
 .el-panel .el-caida { margin: 0; font-size: 11.5px; color: var(--text); }
 .el-panel .el-caida.exceso b { color: #dc2626; }
+
+/* ======================================================================
+   Paso 3 · Limpieza de interfaz
+   ====================================================================== */
+
+/* -- Barra superior: desplegables «Archivo ▾», «Vistas ▾», «Estilo ▾» -- */
+#toolbar .tb-solo-menu .tb-btn {
+  width: auto; min-width: 36px; padding: 0 8px 0 6px; gap: 5px;
+  display: inline-flex; align-items: center; border-radius: 7px;
+}
+#toolbar .tb-solo-menu .tb-btn[aria-expanded='true'] { background: var(--hover); border-color: var(--border-2); }
+.tb-texto { font: 600 12px system-ui, sans-serif; white-space: nowrap; }
+.tb-flecha { font-size: 10px; color: var(--dim); margin-left: -1px; }
+.tb-menu-sep { height: 1px; margin: 4px 6px; background: var(--border-2); }
+.tb-menu-item[role='menuitemcheckbox']::before {
+  content: ''; width: 12px; text-align: center; margin-right: -4px; font-size: 11px; color: var(--accent-text);
+}
+.tb-menu-item[role='menuitemcheckbox'][aria-checked='true']::before { content: '✓'; }
+
+/* Interruptor de funciones experimentales (Edición Madera) */
+.exp-toggle {
+  display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; border: 1px solid var(--border-2);
+  border-radius: 12px; font-size: 11.5px; color: var(--dim); cursor: pointer; white-space: nowrap; user-select: none;
+}
+.exp-toggle:has(input:checked) { color: var(--accent-text); border-color: var(--accent); background: var(--accent-bg); }
+.exp-toggle input { margin: 0; accent-color: var(--accent); }
+
+/* -- Barra «Ver» del visor: maestro Instalaciones y botón «Disciplinas ▾» -- */
+.gv-chip.gv-instalaciones.parcial { border-style: dashed; }
+.gv-chip.gv-instalaciones.oculto { text-decoration: line-through; }
+.gv-chip.gv-disc { gap: 3px; }
+.gv-chip.gv-disc .gv-caret { font-size: 9px; color: var(--dim); }
+.gv-chip.gv-disc.con-cambios { border-color: var(--accent); color: var(--accent-text); }
+.gv-chip.gv-disc[aria-expanded='true'] { background: var(--hover); }
+.gv-pop {
+  position: fixed; z-index: 102; display: flex; flex-direction: column; align-items: stretch; gap: 3px;
+  min-width: 170px; padding: 6px; border-radius: 8px; font-size: 11.5px;
+  background: var(--input-bg, #1b1d22); border: 1px solid var(--border-2, #3a3f45); box-shadow: 0 10px 26px rgba(0,0,0,.45);
+}
+.gv-pop[hidden] { display: none; }
+.gv-pop .gv-chip { justify-content: flex-start; border-radius: 6px; padding: 4px 8px; margin: 0; }
+.gv-pop .gv-chip:hover { background: var(--hover); }
+
+/* -- Riel derecho: 7 paneles + «Más» -- */
+.su-mas { position: relative; }
+.su-mas-btn { margin-top: 2px; }
+.su-mas-menu {
+  position: absolute; right: 44px; top: 0; z-index: 30; min-width: 196px; max-height: 70vh; overflow-y: auto;
+  display: flex; flex-direction: column; gap: 1px; padding: 4px;
+  background: var(--input-bg); border: 1px solid var(--border-2); border-radius: 8px; box-shadow: 0 10px 26px rgba(0,0,0,.45);
+}
+.su-mas-item {
+  display: flex; align-items: center; gap: 9px; width: 100%; padding: 6px 8px; border: 0; border-radius: 6px;
+  background: transparent; color: var(--text); font: 12.5px system-ui, sans-serif; text-align: left; cursor: pointer;
+}
+.su-mas-item:hover { background: var(--hover); color: var(--text-strong); }
+.su-mas-item.active { background: var(--accent-bg); color: var(--accent-text); }
+.su-mas-item[data-fuera-edicion] { display: none; }
+
+/* -- Información de entidad: acordeones y contraste -- */
+.su-entidad .panel-section.acordeon > header { cursor: pointer; user-select: none; border-radius: 4px; }
+.su-entidad .panel-section.acordeon > header:hover { color: var(--text); background: var(--hover); }
+.su-entidad .panel-section.acordeon > header:focus-visible { outline: 1px solid var(--accent); outline-offset: -1px; }
+.su-entidad .panel-section.acordeon > header::before {
+  content: '▾'; display: inline-block; width: 12px; margin-right: 4px; font-size: 10px; transition: transform .12s;
+}
+.su-entidad .panel-section.acordeon > header { justify-content: flex-start; }
+.su-entidad .panel-section.acordeon > header > :last-child:not(:first-child) { margin-left: auto; }
+.su-entidad .panel-section.plegada > header::before { transform: rotate(-90deg); }
+.su-entidad .panel-section.plegada { padding-bottom: 2px; }
+.su-entidad .panel-section.plegada > :not(header) { display: none !important; }
+/* Etiquetas secundarias más legibles (AA sobre el fondo del panel). */
+.su-entidad .panel-section > header { color: color-mix(in srgb, var(--text) 78%, var(--dim)); }
+.su-entidad .kv span:first-child,
+.su-entidad .field > span,
+.su-entidad .hint,
+.su-entidad .dim { color: color-mix(in srgb, var(--text) 62%, var(--dim)); }
+
+/* -- Caja de Medidas: lista para teclear y tecleando -- */
+.su-medidas.lista { color: var(--accent-text); box-shadow: inset 0 2px 0 var(--accent); }
+.su-medidas.lista .su-medidas-val { border-color: var(--accent); }
+.su-medidas.escribiendo .su-medidas-val {
+  background: var(--accent-bg); color: var(--text-strong);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 45%, transparent);
+  animation: su-medidas-pulso 1.2s ease-in-out infinite;
+}
+@keyframes su-medidas-pulso { 50% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 20%, transparent); } }
+
+/* -- Insignia de inferencia junto al cursor -- */
+#snap-badge {
+  position: fixed; left: 0; top: 0; z-index: 40; pointer-events: none;
+  display: inline-flex; align-items: center; gap: 6px; padding: 2px 8px 2px 6px; border-radius: 10px;
+  background: rgba(20, 21, 25, 0.88); color: #fff; border: 1px solid rgba(255,255,255,.14);
+  font: 600 11.5px system-ui, sans-serif; white-space: nowrap; box-shadow: 0 2px 8px rgba(0,0,0,.35);
+}
+#snap-badge[hidden] { display: none; }
+.snap-badge-punto { width: 8px; height: 8px; border-radius: 50%; box-shadow: 0 0 0 1px rgba(255,255,255,.5); }
+body.modo-piloto .exp-toggle { display: none; }
+
+/* -- Instalaciones: pestañas Eléctrico / Agua / Alcantarillado / Gas -- */
+.su-inst-tabs { display: flex; gap: 2px; padding: 6px 8px 0; border-bottom: 1px solid var(--border); }
+.su-inst-tab {
+  flex: 1; padding: 5px 4px 6px; border: 1px solid transparent; border-bottom: 0; border-radius: 6px 6px 0 0;
+  background: transparent; color: var(--dim); font: 600 11.5px system-ui, sans-serif; cursor: pointer; white-space: nowrap;
+}
+.su-inst-tab:hover { color: var(--text); background: var(--hover); }
+.su-inst-tab.active { color: var(--accent-text); background: var(--panel-2); border-color: var(--border); margin-bottom: -1px; }
+.su-inst-tab[data-fuera-edicion] { display: none; }
+
+/* -- Panel Gas -- */
+.gas-panel .gas-kpi { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.gas-panel .gas-kpi > div { background: var(--panel-2); border: 1px solid var(--border); border-radius: 6px; padding: 5px 7px; font-size: 11px; color: var(--dim); }
+.gas-panel .gas-kpi b { display: block; font-size: 13.5px; color: var(--text); }
+.gas-panel .gas-kpi > div.mal { border-color: #dc2626; }
+.gas-panel .gas-kpi > div.mal b { color: #f87171; }
+.gas-panel .gas-artefactos li, .gas-panel .gas-vent li { flex-wrap: wrap; }
+.gas-panel .gas-kw { width: 58px; flex: none; }
+.gas-panel .gas-camara { width: 46px; flex: none; }
+.gas-panel .gas-celosia { width: 56px; flex: none; }
+.gas-panel .gas-celosia.falta { border-color: #d97706; }
+.gas-panel .gas-artefactos li > span:first-child { flex: 1 1 100%; }
+.gas-panel .gas-artefactos li > .gas-kw { margin-left: auto; }
+.md-bom tr.md-seccion td { padding-top: 10px; font-weight: 700; font-size: 11.5px; letter-spacing: .03em; text-transform: uppercase; color: var(--accent-text); border-bottom: 1px solid var(--border-2); background: transparent; }
+.md-bom tr.md-seccion[data-especialidad="Gas"] td { color: #e8b400; }
