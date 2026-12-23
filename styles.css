@@ -1531,3 +1531,14 @@ body.modo-piloto .exp-toggle { display: none; }
 .cm-ok b { font-size: 15px; }
 .cm-mailto { color: var(--accent-text, #4ea8de); }
 .cm-modal .np-campos { grid-template-columns: 1fr 1fr; } .cm-modal .np-campo .input { width: 100%; box-sizing: border-box; }
+
+/* -- Estilo propio de cada ventana (rótulo «Perspectiva · estilo») -- */
+.vp-label { display: inline-flex; align-items: center; gap: 6px; }
+.vp-estilo {
+  pointer-events: auto; cursor: pointer; max-width: 128px;
+  font: 11px system-ui, sans-serif; color: var(--dim); background: transparent;
+  border: 1px solid transparent; border-radius: 4px; padding: 0 2px; height: 18px;
+}
+.vp-estilo:hover, .vp-estilo:focus { border-color: var(--border-2, #3a3f45); color: var(--text); outline: none; }
+.vp-estilo.propio { color: var(--accent-text); border-color: var(--accent); }
+.vp-estilo option { color: #1f2328; background: #fff; }
