@@ -1508,3 +1508,26 @@ body.modo-piloto .exp-toggle { display: none; }
 .gas-panel .gas-artefactos li > .gas-kw { margin-left: auto; }
 .md-bom tr.md-seccion td { padding-top: 10px; font-weight: 700; font-size: 11.5px; letter-spacing: .03em; text-transform: uppercase; color: var(--accent-text); border-bottom: 1px solid var(--border-2); background: transparent; }
 .md-bom tr.md-seccion[data-especialidad="Gas"] td { color: #e8b400; }
+
+/* -- Comentarios de usuarios -- */
+.btn-comentarios { display: inline-flex; align-items: center; gap: 5px; }
+.cm-modal { width: min(560px, 94vw); }
+.cm-tipos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 4px 0 12px; }
+.cm-tipo {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 8px 10px; text-align: left; cursor: pointer;
+  background: transparent; color: var(--text); border: 1px solid var(--border-2, #3a3f45); border-radius: 8px; font: inherit;
+}
+.cm-tipo b { font-size: 13px; }
+.cm-tipo small { font-size: 11px; color: var(--muted, #9aa0a6); }
+.cm-tipo:hover { border-color: var(--accent, #2b8fd6); }
+.cm-tipo.activo { border-color: var(--accent, #2b8fd6); box-shadow: inset 0 0 0 1px var(--accent, #2b8fd6); }
+.cm-mensaje { margin-bottom: 10px; font-size: 11px; }
+.cm-mensaje textarea { width: 100%; resize: vertical; min-height: 110px; font: 13px/1.45 system-ui, sans-serif; }
+.cm-tecnicos { margin-top: 10px; align-self: start; }
+.cm-trampa { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.cm-pie { align-items: center; justify-content: space-between; gap: 12px; }
+.cm-pie .np-nota { margin: 0; }
+.cm-ok { padding: 8px 0; }
+.cm-ok b { font-size: 15px; }
+.cm-mailto { color: var(--accent-text, #4ea8de); }
+.cm-modal .np-campos { grid-template-columns: 1fr 1fr; } .cm-modal .np-campo .input { width: 100%; box-sizing: border-box; }
