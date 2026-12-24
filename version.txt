@@ -1,1 +1,1 @@
-bim-timber-studio 0.9.0-my0t5vhc
+bim-timber-studio 0.9.0-my0uvfum
