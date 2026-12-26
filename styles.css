@@ -1726,3 +1726,4 @@ body.modo-piloto .exp-toggle { display: none; }
 .avance-ocupada::after { content: ''; position: absolute; inset: 0 -40px 0 -40px; background: repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.28) 0 10px, transparent 10px 20px); animation: avance-rayas 0.8s linear infinite; will-change: transform; }
 .avance-listo .avance-relleno { background: var(--success, #2f9e44); }
 @keyframes avance-rayas { from { transform: translateX(0); } to { transform: translateX(28px); } }
+.acero-destacado { color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); border-radius: 4px; transition: background 0.4s; }
