@@ -1695,3 +1695,20 @@ body.modo-piloto .exp-toggle { display: none; }
 .sel-idioma-menu button:hover { background: var(--hover); color: var(--text-strong); }
 .sel-idioma-menu button.activo { color: var(--accent-text); }
 .sel-idioma-menu button.activo b { color: var(--accent-text); }
+
+/* Diagrama del galpón de acero (DiagramaGalpon.tsx): vistas marco / planta / lateral */
+.dg-vistas { flex-wrap: wrap; max-width: calc(100% - 16px); }
+.dg-vistas .su-btn.activo { background: var(--accent); color: #fff; border-color: var(--accent); }
+.dg-sep { width: 1px; align-self: stretch; background: var(--border); margin: 0 2px; }
+.dg-pieza { stroke: currentColor; stroke-width: 0.8; vector-effect: non-scaling-stroke; fill-opacity: 0.45; }
+.dg-pilar { fill: #4c6ef5; }
+.dg-viga { fill: #1c7ed6; }
+.dg-cercha { fill: #1098ad; fill-opacity: 0.6; }
+.dg-costanera { fill: #f59f00; fill-opacity: 0.55; }
+.dg-arriostre, .dg-tensor { fill: #e8590c; fill-opacity: 0.6; }
+.dg-fronton { fill: #7048e8; }
+.dg-placa, .dg-union { fill: #495057; fill-opacity: 0.8; }
+.dg-perno { fill: #212529; }
+.dg-corte { fill-opacity: 0.8; }
+.dg-ley-colores { display: flex; flex-wrap: wrap; gap: 4px 10px; }
+.dg-muestra { display: inline-block; width: 10px; height: 10px; border: 1px solid currentColor; vertical-align: -1px; opacity: 0.85; }
