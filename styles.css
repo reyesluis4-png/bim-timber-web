@@ -1712,3 +1712,17 @@ body.modo-piloto .exp-toggle { display: none; }
 .dg-corte { fill-opacity: 0.8; }
 .dg-ley-colores { display: flex; flex-wrap: wrap; gap: 4px 10px; }
 .dg-muestra { display: inline-block; width: 10px; height: 10px; border: 1px solid currentColor; vertical-align: -1px; opacity: 0.85; }
+.dg-zapata { fill: #868e96; fill-opacity: 0.5; }
+.dg-pedestal { fill: #adb5bd; fill-opacity: 0.7; }
+.dg-emp { fill: #ced4da; fill-opacity: 0.6; stroke-dasharray: 3 2; }
+.dg-planta-zap { fill-opacity: 0.18; stroke-dasharray: 4 3; }
+
+/* Barra de avance (BarraAvance.tsx): creación de edificio de hormigón y galpón de acero */
+.avance { display: flex; flex-direction: column; gap: 4px; padding: 6px 8px; border: 1px solid var(--border); border-radius: 6px; background: var(--panel); font-size: 11.5px; }
+.avance-texto { display: flex; justify-content: space-between; gap: 8px; }
+.avance-pct { font-family: var(--mono); color: var(--dim); }
+.avance-pista { position: relative; height: 8px; border-radius: 4px; background: var(--bg); overflow: hidden; }
+.avance-relleno { position: relative; height: 100%; border-radius: 4px; background: var(--accent); transition: width 0.35s ease; overflow: hidden; }
+.avance-ocupada::after { content: ''; position: absolute; inset: 0 -40px 0 -40px; background: repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.28) 0 10px, transparent 10px 20px); animation: avance-rayas 0.8s linear infinite; will-change: transform; }
+.avance-listo .avance-relleno { background: var(--success, #2f9e44); }
+@keyframes avance-rayas { from { transform: translateX(0); } to { transform: translateX(28px); } }
