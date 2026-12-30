@@ -1781,3 +1781,30 @@ body.modo-piloto .exp-toggle { display: none; }
 .st-pie { display: flex; gap: 8px; margin-top: 8px; }
 .st-precios { margin-top: 14px; }
 .st-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 6px 12px; margin: 8px 0; }
+
+/* Asistente «Escalera de hormigón entre pisos» */
+.ae-modal { width: min(1040px, 96vw); }
+.ae-cuerpo { display: grid; grid-template-columns: minmax(260px, 340px) 1fr; gap: 16px; align-items: start; }
+@media (max-width: 760px) { .ae-cuerpo { grid-template-columns: 1fr; } }
+.ae-form fieldset { border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px 8px; margin: 0 0 10px; }
+.ae-form legend { font-size: 12px; color: var(--muted, #9aa0a6); padding: 0 4px; }
+.ae-form .input { width: 90px; }
+.ae-tabla { border-collapse: collapse; width: 100%; font-size: 13px; }
+.ae-tabla th { text-align: left; font-weight: 600; padding: 3px 10px 3px 0; white-space: nowrap; vertical-align: top; color: var(--muted, #9aa0a6); }
+.ae-tabla td { padding: 3px 0; }
+.ae-avisos { margin: 8px 0; padding-left: 18px; color: #e0a15c; font-size: 12.5px; }
+.ae-ok { color: #4caf7a; font-size: 12.5px; margin: 8px 0; }
+.ae-dibujo { margin-top: 8px; overflow: auto; border: 1px solid var(--border); border-radius: 8px; padding: 6px; background: var(--panel-bg, rgba(127, 127, 127, 0.06)); }
+.ae-svg { display: block; max-width: 100%; height: auto; }
+.ae-tramo { fill: rgba(160, 160, 160, 0.35); stroke: currentColor; stroke-width: 1.4; }
+.ae-descanso { fill: rgba(160, 160, 160, 0.55); stroke: currentColor; stroke-width: 1.4; }
+.ae-hueco { fill: rgba(47, 111, 214, 0.18); stroke: #2f6fd6; stroke-width: 1.6; stroke-dasharray: 5 3; }
+.ae-peldano { stroke: currentColor; stroke-width: 0.7; opacity: 0.7; }
+.ae-sube { stroke: #d33f3f; stroke-width: 1.4; }
+.ae-punta { fill: #d33f3f; }
+.ae-cota { stroke: currentColor; stroke-width: 0.8; opacity: 0.8; }
+.ae-cota-caja { stroke: #2f6fd6; opacity: 1; }
+.ae-txt { font-size: 11px; fill: currentColor; text-anchor: middle; }
+.ae-arranque { fill: #d33f3f; }
+.te-check { display: flex; align-items: center; gap: 6px; }
+.ae-form .field-input .select { width: 190px; max-width: 100%; }
