@@ -1866,3 +1866,16 @@ body.modo-piloto .exp-toggle { display: none; }
 .au-notas { font-size: 11px; }
 .au-s { display: flex !important; justify-content: flex-start; gap: 8px; text-align: left; }
 .au-s span { text-align: left; }
+.rp-paisaje { margin: 2px 0 6px; font-size: 12px; }
+.rp-paisaje summary { cursor: pointer; opacity: .85; }
+.rp-nota { font-size: 11px; opacity: .75; margin: 4px 0 0; }
+.rp-pregunta { width: min(560px, 94vw); }
+.rp-climas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 10px 0; }
+.rp-clima { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 4px; font-size: 12px; }
+.rp-clima .rp-ico { font-size: 22px; line-height: 1; }
+.rp-clima.rp-activo { outline: 2px solid var(--accent, #3b82f6); background: var(--accent-soft, rgba(59,130,246,.12)); }
+.rp-pregunta .rp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.rp-pregunta .rp-lbl { display: flex; flex-direction: column; gap: 4px; }
+.rp-pregunta .rp-sel, .rp-pregunta .rp-fecha { width: 100%; box-sizing: border-box; }
+.rp-panel .rp-fondo { grid-template-columns: 1fr 1fr; }
+.rp-panel .rp-fondo .rp-sel { width: 100%; min-width: 0; }
