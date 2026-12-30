@@ -1808,3 +1808,36 @@ body.modo-piloto .exp-toggle { display: none; }
 .ae-arranque { fill: #d33f3f; }
 .te-check { display: flex; align-items: center; gap: 6px; }
 .ae-form .field-input .select { width: 190px; max-width: 100%; }
+
+/* Configurar › Grilla */
+.cg-modal { width: min(520px, 96vw); }
+.cg-set { border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px 8px; margin: 8px 0; }
+.cg-set legend { font-size: 12px; color: var(--muted, #9aa0a6); padding: 0 4px; }
+.cg-num { width: 90px; margin: 0 4px; }
+.cg-rapidos { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.cg-rapidos .btn { padding: 2px 8px; font-size: 12px; }
+.cg-modelo { border-left: 3px solid var(--accent); padding-left: 8px; }
+.cg-modal .field.te-check { display: flex; justify-content: flex-start; align-items: center; gap: 8px; }
+.cg-modal .field.te-check > span { flex: 0 1 auto; text-align: left; }
+.ae-recinto { fill: none; stroke: #8a8f98; stroke-width: 2.2; }
+
+/* Edificio de hormigón · planta por celdas */
+.gc-modo { align-items: center; gap: 6px; }
+.gc { margin: 6px 0 8px; }
+.gc-plantillas { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 6px; }
+.gc-btn { padding: 2px 8px; font-size: 12px; }
+.gc-svg { display: block; touch-action: none; user-select: none; background: var(--panel-bg, rgba(127, 127, 127, 0.05)); border: 1px solid var(--border); border-radius: 6px; }
+.gc-celda { fill: transparent; stroke: var(--muted, #9aa0a6); stroke-width: 0.8; cursor: crosshair; }
+.gc-celda.gc-hover { fill: rgba(59, 130, 246, 0.15); }
+.gc-celda.gc-on { stroke: var(--text, #222); stroke-width: 1.2; }
+.gc-eje { font-size: 10px; fill: var(--muted, #9aa0a6); }
+.gc-letra { font-size: 13px; font-weight: 700; fill: var(--text, #222); text-anchor: middle; pointer-events: none; }
+.gc-pisos { font-size: 9px; font-weight: 700; fill: var(--text, #222); text-anchor: end; pointer-events: none; }
+.gc-pinceles { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 6px; }
+.gc-pincel { padding: 2px 8px; font-size: 12px; display: inline-flex; align-items: center; gap: 5px; }
+.gc-pincel.gc-activo { outline: 2px solid var(--accent); outline-offset: 1px; }
+.gc-muestra { display: inline-block; width: 11px; height: 11px; border-radius: 3px; vertical-align: -1px; margin-right: 4px; }
+.gc-props { margin-bottom: 4px; }
+.gc-junta { stroke: #d33f3f; stroke-width: 3; pointer-events: none; }
+.gc-lista { list-style: none; margin: 4px 0; padding: 0; font-size: 12px; }
+.gc-lista li { margin: 2px 0; }
