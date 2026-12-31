@@ -1,1 +1,1 @@
-bim-timber-studio 0.9.0-mybm34w2
+bim-timber-studio 0.9.0-mybn3sec
