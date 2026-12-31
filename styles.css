@@ -1879,3 +1879,4 @@ body.modo-piloto .exp-toggle { display: none; }
 .rp-pregunta .rp-sel, .rp-pregunta .rp-fecha { width: 100%; box-sizing: border-box; }
 .rp-panel .rp-fondo { grid-template-columns: 1fr 1fr; }
 .rp-panel .rp-fondo .rp-sel { width: 100%; min-width: 0; }
+.rn-aviso { color: var(--warn, #b45309); }
