@@ -1880,3 +1880,12 @@ body.modo-piloto .exp-toggle { display: none; }
 .rp-panel .rp-fondo { grid-template-columns: 1fr 1fr; }
 .rp-panel .rp-fondo .rp-sel { width: 100%; min-width: 0; }
 .rn-aviso { color: var(--warn, #b45309); }
+
+/* Presupuesto 5D: rubros de los muebles recibidos y partidas sin precio */
+.p5d-rubro { margin: 6px 0 2px; font-size: 11px; font-weight: 600; color: var(--su-dim, #6b7280); text-transform: none; }
+.p5d-partida.sin-precio .p5d-precio { border-style: dashed; }
+
+/* Puente con Mueble 3D Studio */
+.te-subpartes { display: flex; flex-direction: column; gap: 2px; margin: 6px 0; font-size: 12px; }
+.te-subpartes .te-check { display: flex; align-items: center; gap: 4px; cursor: pointer; }
+.pm-box .pm-recinto { width: 100%; margin: 6px 0 10px; }
