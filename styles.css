@@ -2013,3 +2013,58 @@ body.modo-piloto .exp-toggle { display: none; }
 :root[data-tema='estudio'] .bib-tarjetas .bib-mini button { background: color-mix(in srgb, var(--panel) 92%, transparent); box-shadow: var(--sombra-1, none); }
 :root[data-tema='estudio'] .bib-grupos-fila { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; mask-image: linear-gradient(90deg, #000 92%, transparent); }
 :root[data-tema='estudio'] .bib-grupos-fila .bib-chip { flex: none; }
+
+/* ---------- Etapa 5 · Cápsula flotante inferior (tema Estudio) ---------- */
+#capsula-estudio { display: none; }
+:root[data-tema='estudio'] #capsula-estudio {
+  position: absolute; z-index: 12;
+  bottom: calc(var(--hueco, 0px) + 26px + 12px);
+  left: calc(var(--izq) + (100vw - var(--izq) - var(--der)) / 2); transform: translateX(-50%);
+  display: flex; align-items: center; gap: 4px; padding: 5px 6px; max-width: calc(100vw - var(--izq) - var(--der) - 24px);
+  background: color-mix(in srgb, var(--panel) 90%, transparent); border: 1px solid var(--border); border-radius: 999px;
+  box-shadow: var(--sombra-2, none); white-space: nowrap;
+}
+/* Desenfoque solo donde el equipo lo soporta; si no, el fondo translúcido basta. */
+@supports (backdrop-filter: blur(6px)) {
+  :root[data-tema='estudio'] #capsula-estudio { backdrop-filter: blur(6px); background: color-mix(in srgb, var(--panel) 82%, transparent); }
+}
+body.en-hoja #capsula-estudio { display: none !important; }
+.capsula-grupo { display: flex; align-items: center; gap: 2px; padding: 0 4px; }
+.capsula-grupo + .capsula-grupo { border-left: 1px solid var(--border); }
+.capsula-btn { display: inline-flex; align-items: center; gap: 5px; height: 30px; min-width: 30px; justify-content: center; padding: 0 7px; border: 1px solid transparent; border-radius: 999px; background: transparent; color: var(--dim); font-family: inherit; font-size: 12px; font-weight: 500; cursor: pointer; }
+.capsula-btn:hover { background: var(--hover); color: var(--text); }
+.capsula-btn.on { background: var(--accent-bg); color: var(--accent-text); border-color: color-mix(in srgb, var(--accent) 35%, transparent); }
+.capsula-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.capsula-estilo { height: 30px; max-width: 170px; padding: 0 8px; border: 1px solid var(--border); border-radius: 999px; background: var(--input-bg); color: var(--text); font-size: 12px; }
+/* Las ayudas de dibujo, mudadas dentro de la cápsula. */
+.capsula-ayudas #ayudas-dibujo { position: static; height: auto; gap: 3px; }
+.capsula-ayudas #ayudas-dibujo button { height: 26px; padding: 0 9px; border-radius: 999px; }
+/* Sin las ayudas en la barra de estado, el texto de ayuda tiene más espacio. */
+:root[data-tema='estudio'] body.con-capsula #hint { padding-right: 290px; }
+@media (max-width: 1400px) {
+  :root[data-tema='estudio'] .capsula-btn span { display: none; }
+  :root[data-tema='estudio'] .capsula-estilo { max-width: 140px; }
+}
+
+/* ---------- Etapa 6 · Píldora contextual sobre la selección (tema Estudio) ---------- */
+#pildora-contextual { display: none; }
+:root[data-tema='estudio'] #pildora-contextual:not([hidden]) {
+  position: fixed; left: 0; top: 0; z-index: 13; display: flex; align-items: center; gap: 8px; max-width: min(560px, 70vw);
+  padding: 5px 6px 5px 12px; background: var(--panel); border: 1px solid var(--border); border-radius: 999px; box-shadow: var(--sombra-2, none);
+  white-space: nowrap; will-change: transform;
+}
+body.en-hoja #pildora-contextual { display: none !important; }
+.pildora-info { display: flex; flex-direction: column; min-width: 0; line-height: 1.15; }
+.pildora-info b { font-size: 12px; font-weight: 600; color: var(--text); max-width: 220px; overflow: hidden; text-overflow: ellipsis; }
+.pildora-info small { font: 500 10.5px var(--mono); color: var(--dim); }
+.pildora-acciones { display: flex; align-items: center; gap: 2px; padding-left: 6px; border-left: 1px solid var(--border); }
+.pildora-btn { display: inline-flex; align-items: center; gap: 4px; height: 28px; min-width: 28px; justify-content: center; padding: 0 6px; border: 1px solid transparent; border-radius: 999px; background: transparent; color: var(--dim); font-family: inherit; font-size: 11.5px; cursor: pointer; }
+.pildora-btn:hover { background: var(--hover); color: var(--text); }
+.pildora-btn.peligro:hover { background: color-mix(in srgb, #dc2626 12%, transparent); color: #b91c1c; }
+.pildora-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.pildora-campo { display: inline-flex; align-items: center; gap: 4px; padding: 0 4px; font-size: 11.5px; color: var(--dim); }
+.pildora-campo label { display: inline-flex; align-items: center; gap: 5px; }
+.pildora-campo input { width: 64px; height: 24px; padding: 0 6px; border: 1px solid var(--accent); border-radius: calc(4px * var(--radio-k)); background: var(--input-bg); color: var(--text); font: 500 12px var(--mono); }
+.pildora-campo input:focus { outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent); }
+/* Estudio: el contenido de la bandeja no toca el borde de la tarjeta. */
+:root[data-tema='estudio'] .su-bandeja-cuerpo { padding: 0 8px; }
