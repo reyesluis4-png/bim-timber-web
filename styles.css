@@ -1989,3 +1989,27 @@ body.modo-piloto .exp-toggle { display: none; }
   :root[data-tema='estudio'] .sel-nivel-barra select { max-width: 118px; }
   :root[data-tema='estudio'] .topbar { gap: 6px; }
 }
+
+/* ---------- Etapa 4 · Biblioteca en tarjetas (tema Estudio) ---------- */
+.bib-miniatura { display: block; width: 100%; height: 100%; object-fit: contain; }
+:root[data-tema='estudio'] .bib-grupos:not(.bib-fuentes) { gap: 6px; }
+:root[data-tema='estudio'] .bib-chip { padding: 4px 11px; font-size: 12px; font-weight: 500; background: var(--panel); }
+:root[data-tema='estudio'] .bib-chip:hover { border-color: var(--border-2); color: var(--text); }
+:root[data-tema='estudio'] .bib-chip.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+:root[data-tema='estudio'] .bib-fuentes .bib-chip.fuente.on { background: var(--accent-bg); color: var(--accent-text); }
+:root[data-tema='estudio'] .bib-seccion.bib-tarjetas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+:root[data-tema='estudio'] .bib-tarjetas > h4 { grid-column: 1 / -1; margin: 10px 0 0; }
+:root[data-tema='estudio'] .bib-tarjetas .bib-item { flex-direction: column; align-items: stretch; gap: 6px; height: 100%; margin: 0; padding: 6px 6px 8px; background: var(--panel); border-color: var(--border); border-radius: var(--radio-tarjeta, 12px); box-shadow: var(--sombra-1, none); transition: border-color .12s, box-shadow .12s, transform .12s; }
+:root[data-tema='estudio'] .bib-tarjetas .bib-item:hover { border-color: var(--accent); box-shadow: var(--sombra-2, none); transform: translateY(-1px); }
+:root[data-tema='estudio'] .bib-tarjetas .bib-item.on { border-color: var(--accent); background: var(--accent-bg); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 30%, transparent); }
+:root[data-tema='estudio'] .bib-tarjetas .bib-fila-item .bib-item { padding-right: 6px; }
+:root[data-tema='estudio'] .bib-tarjetas .bib-ico { width: 100%; height: auto; aspect-ratio: 176 / 124; border-radius: calc(6px * var(--radio-k)); background: linear-gradient(180deg, var(--panel-2), var(--bg)); overflow: hidden; }
+:root[data-tema='estudio'] .bib-tarjetas .bib-ico svg { width: 30px; height: 30px; opacity: .8; }
+:root[data-tema='estudio'] .bib-tarjetas .bib-txt { padding: 0 2px; }
+:root[data-tema='estudio'] .bib-tarjetas .bib-txt b { font-size: 12px; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+:root[data-tema='estudio'] .bib-tarjetas .bib-txt small:not(.bib-como) { display: none; }
+:root[data-tema='estudio'] .bib-tarjetas .bib-como { font-size: 10.5px; }
+:root[data-tema='estudio'] .bib-tarjetas .bib-mini { top: 10px; right: 10px; flex-direction: row; }
+:root[data-tema='estudio'] .bib-tarjetas .bib-mini button { background: color-mix(in srgb, var(--panel) 92%, transparent); box-shadow: var(--sombra-1, none); }
+:root[data-tema='estudio'] .bib-grupos-fila { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; mask-image: linear-gradient(90deg, #000 92%, transparent); }
+:root[data-tema='estudio'] .bib-grupos-fila .bib-chip { flex: none; }
